@@ -1,0 +1,16 @@
+{
+  "name": "zyvex-anime-motion-studio",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Claude skills and utilities for planning and assembling original 2D anime videos.",
+  "author": "Zyvex",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "check:skill": "node scripts/validate_skill.mjs",
+    "check": "npm run check:skill"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
