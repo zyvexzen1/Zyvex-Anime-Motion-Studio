@@ -1,6 +1,6 @@
 import { readFileSync, existsSync } from "node:fs";
 
-const targets = ["SKILL.md", "skills/skill-360-maker/SKILL.md", "skills/zyvex-2d-anime-pipeline/SKILL.md"];
+const targets = ["SKILL.md", "skills/skill-360-maker/SKILL.md", "skills/zyvex-2d-anime-pipeline/SKILL.md", "skills/zyvex-anime-production-toolkit/SKILL.md"];
 let failed = false;
 
 for (const file of targets) {
