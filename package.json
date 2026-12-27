@@ -12,7 +12,8 @@
     "render:vertical": "bash scripts/render_video.sh ./frames ./output/episode-vertical.mp4 24 1080x1920",
     "render:youtube": "bash scripts/render_video.sh ./frames ./output/episode-youtube.mp4 24 1920x1080",
     "package:skill": "mkdir -p dist && zip -r dist/zyvex-anime-production-toolkit.zip skills/zyvex-anime-production-toolkit",
-    "package:all": "mkdir -p dist && zip -r dist/zyvex-anime-motion-studio-project.zip SKILL.md skills templates scripts package.json README.md"
+    "package:all": "mkdir -p dist && zip -r dist/zyvex-anime-motion-studio-project.zip SKILL.md skills templates scripts package.json README.md",
+    "package:plugin": "mkdir -p dist && zip -r dist/zyvex-anime-motion-studio-plugin.zip .claude-plugin skills scripts templates README.md package.json"
   },
   "engines": {
     "node": ">=18"
