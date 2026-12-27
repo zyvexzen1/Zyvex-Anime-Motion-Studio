@@ -1,0 +1,15 @@
+{
+  "name": "zyvex-anime-production-toolkit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Combined Zyvex 360 Skill Maker and 2D anime production skill pack.",
+  "author": "Zyvex",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "check": "node -e \"const fs=require('node:fs');const s=fs.readFileSync('SKILL.md','utf8');if(!s.startsWith('---\\n')||!/^name: /m.test(s)||!/^description: /m.test(s))process.exit(1);console.log('Skill package structure OK')\""
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
