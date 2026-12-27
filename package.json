@@ -1,14 +1,18 @@
 {
   "name": "zyvex-anime-motion-studio",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
-  "description": "Claude skills and utilities for planning and assembling original 2D anime videos.",
+  "description": "Skill toolkit and 2D anime production workflows by Zyvex.",
   "author": "Zyvex",
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
     "check:skill": "node scripts/validate_skill.mjs",
-    "check": "npm run check:skill"
+    "check": "npm run check:skill",
+    "render:vertical": "bash scripts/render_video.sh ./frames ./output/episode-vertical.mp4 24 1080x1920",
+    "render:youtube": "bash scripts/render_video.sh ./frames ./output/episode-youtube.mp4 24 1920x1080",
+    "package:skill": "mkdir -p dist && zip -r dist/zyvex-anime-production-toolkit.zip skills/zyvex-anime-production-toolkit",
+    "package:all": "mkdir -p dist && zip -r dist/zyvex-anime-motion-studio-project.zip SKILL.md skills templates scripts package.json README.md"
   },
   "engines": {
     "node": ">=18"
