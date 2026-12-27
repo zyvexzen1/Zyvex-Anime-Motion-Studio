@@ -1,0 +1,9 @@
+{
+  "name": "zyvex-anime-motion-studio",
+  "version": "1.2.0",
+  "description": "A multi-skill toolkit for planning and producing original 2D anime motion projects for TikTok and YouTube.",
+  "author": {
+    "name": "Zyvex"
+  },
+  "license": "MIT"
+}
