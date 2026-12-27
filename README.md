@@ -1,93 +1,50 @@
 # Zyvex Anime Motion Studio
 
-A Claude Skill workspace for planning original 2D anime episodes and assembling video deliverables, plus a reusable skill-authoring toolkit.
+A Claude Skill workspace for original 2D anime production, reusable skill authoring, and video assembly utilities.
 
 **Developer:** Zyvex
 
-## Included skills
+## Skill folders
 
-- `SKILL.md` — Main Zyvex Anime Motion Studio skill.
-- `skills/zyvex-2d-anime-pipeline/SKILL.md` — Integrated 2D anime workflow combining compatible production practices from the supplied references.
-- `skills/skill-360-maker/SKILL.md` — Zyvex 360 Skill Maker: design, improve, validate, and package reusable agent skills.
+- `SKILL.md` — Main animation skill (kept separate).
+- `skills/zyvex-anime-production-toolkit/SKILL.md` — Combined Skill Pack: 360 Skill Maker + 2D Anime Pipeline + compatible production workflow ideas from the five uploaded references. This is the standalone combined skill and does not include the main skill.
+- `skills/skill-360-maker/SKILL.md` — Standalone 360 Skill Maker.
+- `skills/zyvex-2d-anime-pipeline/SKILL.md` — Standalone specialist 2D anime pipeline.
 
-## What was integrated
+## Package commands
 
-The five supplied references were reviewed and mapped by capability:
-
-- **Stickman Edukasi Chand Eze V2:** frame timing, JSON scenes, preview rendering, voice alignment, and QC workflow.
-- **Animasi Flip Kertas Chand Eze:** cut-out staging, layered props, transitions, phrase-timed captions, and sound cues.
-- **Oraurus-Yann:** deterministic scene data, character parameters, camera directions, and scripted rendering concepts; it remains a separate 3D toon engine.
-- **Graphic Map Animation:** animated camera moves, timed labels, map/background composition, and audio-synced scene planning; it remains a separate map engine.
-- **Toi Style Indonesia:** shot direction, camera coverage, continuity, sound planning, and character-sheet workflow; its fixed 3D character style is not used for the anime cast.
-
-The integration combines production workflow ideas, not third-party engine source code or assets. The supplied Graphic Map Animation license specifically prohibits modifying or repackaging its master archive. Oraurus-Yann also prohibits sale, rental, sublicensing, and paid bundling. Keep those archives intact and separate. Toi's locked Kobi design is not part of this anime project.
-
-## Important capability note
-
-The five references do **not** provide a complete 2D anime frame-by-frame plus rigging engine. They provide useful production workflows and several distinct renderers, including 3D and infographic renderers. The new 2D anime pipeline therefore defines the workflow and shot specification; a compatible 2D renderer/rigging tool is still needed for genuine character animation.
-
-## Features
-
-- Episode concepts, scripts, dialogue, and shot-by-shot storyboards.
-- Character and world continuity tracking.
-- 2D frame-by-frame, cut-out/rigging, and hybrid animation planning.
-- Expression sheets, mouth charts, key poses, in-betweens, and timing.
-- Camera direction, parallax, compositing, transitions, and audio sync.
-- Export presets for TikTok/Shorts (9:16) and YouTube (16:9).
-- FFmpeg helper for assembling numbered image frames with optional audio.
-- Skill authoring workflow with structure validation.
-
-## Repository structure
-
-- `SKILL.md` — Main animation skill.
-- `skills/zyvex-2d-anime-pipeline/SKILL.md` — Specialist 2D anime production pipeline.
-- `skills/skill-360-maker/SKILL.md` — Skill creator and quality workflow.
-- `templates/episode-template.md` — Reusable episode planning template.
-- `scripts/render_video.sh` — FFmpeg frame-sequence render helper.
-- `scripts/validate_skill.mjs` — Basic frontmatter and structure checker.
-- `package.json` — Project metadata and npm scripts.
-
-## Check the skills
-
-Requires Node.js 18 or newer:
+Requires Node.js 18 or newer. The ZIP commands also require the system `zip` utility.
 
 ```bash
 npm run check
+npm run package:skill
+npm run package:all
 ```
 
-## Install in Claude
-
-1. Download or clone this repository.
-2. For the main animation skill, use the repository root folder containing `SKILL.md`.
-3. For the specialist 2D anime pipeline, use the `skills/zyvex-2d-anime-pipeline` folder.
-4. For the 360 Skill Maker, use the `skills/skill-360-maker` folder.
-5. Package the selected skill folder as a ZIP if Claude's Skills interface requests a ZIP upload.
-6. Upload it through the Skills interface, if available on your account.
+- `npm run package:skill` creates `dist/zyvex-anime-production-toolkit.zip` containing only the combined skill folder (excluding the main skill).
+- `npm run package:all` creates `dist/zyvex-anime-motion-studio-project.zip` containing the whole project, including the separate main skill.
 
 ## Video rendering
 
-Requires FFmpeg installed and available on PATH. Source frames must already exist and be named sequentially, such as `frame_0001.png`.
-
-Vertical TikTok/Shorts:
+Requires FFmpeg and prepared sequential frames named `frame_0001.png`, `frame_0002.png`, and so on.
 
 ```bash
-bash scripts/render_video.sh ./frames ./output/episode.mp4 30 1080x1920 ./audio.wav
+npm run render:vertical
+npm run render:youtube
 ```
 
-Horizontal YouTube:
+The helper assembles existing frames and optional audio; it does not draw characters or create rigged/frame-by-frame animation by itself. Use `scripts/render_video.sh` directly when you need to pass an audio file or custom output settings.
 
-```bash
-bash scripts/render_video.sh ./frames ./output/episode-youtube.mp4 30 1920x1080 ./audio.wav
-```
+## Reference integration boundaries
 
-The helper assembles existing frames; it does not generate character animation by itself. A render is only considered complete after the output file is created and checked.
+The combined pack reuses workflow ideas from Stickman Edukasi, Flip Kertas, Oraurus-Yann, Graphic Map Animation, and Toi Style Indonesia. It does not bundle their engines, character designs, or master archives. Some references are 3D or map-explainer projects rather than 2D anime tools. Their license restrictions remain in force; in particular, Graphic Map Animation's master archive must not be modified or repackaged.
 
-## Limitations
+## Validation and limitations
 
-- The skills provide instructions and workflows; they do not grant Claude tools or execution permissions that are unavailable in the active environment.
-- A real 2D animation renderer/rigging engine is still needed for fully animated anime characters.
-- Video rendering requires FFmpeg and prepared source frames.
-- The included validator checks basic skill structure; it is not a complete Claude platform compatibility test.
+- `npm run check` checks frontmatter and minimum file structure for the skill files.
+- It is a basic structural check, not official Claude compatibility validation.
+- The combined skill gives workflows and instructions; a compatible 2D animation renderer is still required for genuine character animation.
+- No generated ZIP is claimed until the package command is run and the resulting archive is inspected.
 
 ## License
 
