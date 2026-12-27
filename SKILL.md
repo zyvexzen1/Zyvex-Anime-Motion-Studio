@@ -101,6 +101,29 @@ After rendering, verify:
 
 Report exactly what was checked and list anything not verified.
 
+## 2D anime animation methods
+
+Use a hybrid approach, selecting the method per shot:
+
+- **Frame-by-frame:** expressive acting, complex action, fast movement, and detailed effects.
+- **2D cut-out / rigging:** reusable dialogue poses, walk cycles, and repeatable movement with separated body parts.
+- **2D compositing:** layered backgrounds, parallax, camera moves, particles, titles, and effects.
+- **Animatic / motion comic:** preview or fallback only; never label a still-image slideshow as fully animated anime.
+
+For each shot, specify key poses, in-betweens, holds, timing, easing, character layers, facial changes, mouth shapes, and camera movement. Prepare character turnarounds, expression sheets, mouth charts, and separated layers before rigging.
+
+The detailed specialist workflow is in `skills/zyvex-2d-anime-pipeline/SKILL.md`.
+
+## Reference-skill integration boundaries
+
+The provided Stickman Edukasi and Flip Kertas references contribute useful timing, frame-rendering, storyboard, preview, and quality-control practices. They are not anime character engines.
+
+Oraurus-Yann and Toi Style Indonesia are 3D toon workflows, not 2D anime rigs. Keep their engines and character designs separate; do not replace the user's approved anime cast with their locked designs.
+
+Graphic Map Animation is a separate map-explainer engine. Its license prohibits modifying or repackaging its master archive. It may only be treated as an independent, unmodified optional tool, not merged into this repository's engine.
+
+Do not copy third-party engine code, assets, or master files into this project unless the relevant license clearly permits it. The integration is a production workflow, not a repackaging of those projects.
+
 ## Response format
 
 For a new episode, present:
